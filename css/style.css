@@ -95,6 +95,7 @@ img{max-width:100%;height:auto;display:block;}  /* height:auto keeps the width/h
 .landing-head{grid-area:head;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;}
 .landing-head .eyebrow{flex-basis:100%;margin:0 0 4px;}
 .landing-title{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.04;margin:0;}
+.landing-subtitle{flex-basis:100%;margin:6px 0 0;font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:1.15rem;line-height:1.35;color:var(--ink-soft);}
 .landing-countdown{
   margin:0;padding:7px 14px;border-radius:999px;
   background:var(--ink);color:var(--brass-light);
@@ -131,6 +132,12 @@ img{max-width:100%;height:auto;display:block;}  /* height:auto keeps the width/h
   .landing-details > div:first-child{padding-top:20px;}
 }
 .no-upcoming{max-width:640px;margin:0 auto;text-align:center;}
+/* A later concert with no poster yet: just the title, date and programme */
+.concert-later{max-width:720px;}
+.concert-landing ~ .concert-later{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);}
+.concert-later .eyebrow{margin:0 0 4px;}
+.concert-later .landing-title{margin:0 0 6px;}
+.concert-later-date{margin:0 0 18px;font-weight:600;color:var(--ink);font-size:1.08rem;}
 .no-upcoming p{color:var(--ink-soft);}
 .no-upcoming .btn{margin-top:12px;cursor:pointer;font:inherit;font-weight:700;}
 @media(max-width:900px){
@@ -917,6 +924,7 @@ footer {
   margin:0 0 14px; font-family:'Fraunces',serif; font-weight:600;
   font-size:clamp(2rem,3.4vw,3rem); line-height:1.08; color:#fff;
 }
+.extras-subtitle{margin:-6px 0 14px; font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:1.15rem; line-height:1.35; color:#EDE6D2;}
 .extras-venue{margin:0 0 18px; color:#EDE6D2; font-size:1.05rem; line-height:1.5;}
 .extras-prog{
   list-style:none; margin:0 0 28px; padding:0 0 0 16px;
@@ -926,6 +934,16 @@ footer {
 .extras-prog li{margin-bottom:6px;}
 .extras-prog li:last-child{margin-bottom:0;}
 .extras-prog b{color:#fff; font-weight:600;}
+.extras-note{margin:-14px 0 24px; color:#EDE6D2; font-style:italic; font-size:.98rem; line-height:1.5;}
+
+/* Programme list under a past-highlight slide's text (prog:[...] in index.html) */
+#heroCarousel .hero-prog{margin:18px 0 0; max-width:52ch; text-align:left; animation:extrasIn .6s var(--ease) backwards; animation-delay:1.5s;}   /* main.js sets the real delay from the word count */
+@media(max-width:900px){
+  #heroCarousel .hero-prog{width:fit-content; margin:16px auto 0; font-size:.95rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  #heroCarousel .hero-prog{animation:none;}
+}
 
 .btn-buy{
   font-size:1rem; padding:14px 32px;
@@ -967,6 +985,7 @@ footer {
 .extras-info > :nth-child(4){animation-delay:calc(var(--d) + .36s);}
 .extras-info > :nth-child(5){animation-delay:calc(var(--d) + .48s);}
 .extras-info > :nth-child(6){animation-delay:calc(var(--d) + .6s);}
+.extras-info > :nth-child(7){animation-delay:calc(var(--d) + .72s);}
 
 @media(prefers-reduced-motion:reduce){
   .extras-info > *{animation:none;}
@@ -995,7 +1014,8 @@ footer {
   .hero-poster{display:none;}
   .hero-extras{position:static; inset:auto; display:block; padding:0; margin-top:16px;}
   .extras-info{width:100%; max-width:none; margin:0; text-align:center;}
-  .extras-info > :not(.btn):not(.extras-price):not(.extras-prog){display:none;}   /* the slide text above already says this */
+  .extras-info > :not(.btn):not(.extras-price):not(.extras-prog):not(.extras-note){display:none;}
+  .extras-note{margin:0 0 18px; font-size:.95rem;}   /* the slide text above already says this */
 
   /* Composer list with the brass bar, centred as a block */
   .extras-info > .extras-prog{

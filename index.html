@@ -18,29 +18,29 @@
 <meta name="twitter:description" content="ICSO is Imperial College London&#39;s flagship orchestra: 80 players, a 78-year history, and a season of concerts across London.">
 <meta name="twitter:image" content="https://icso.uk/assets/icso-share.jpg">
 <!-- Upcoming concert for search engines. data-until removes it after the concert date (see README). -->
-<script type="application/ld+json" data-until="2026-11-22">
+<script type="application/ld+json" data-until="2026-12-05">
 {
   "@context": "https://schema.org",
   "@type": "MusicEvent",
-  "name": "Romance & Reverie",
-  "description": "ICSO's winter concert, conducted by Oliver Gooch: Wagner's Prelude to Act I of Lohengrin, Elgar's Cello Concerto (Benjamin Cummings, cello) and Rachmaninoff's Symphony No. 2.",
-  "startDate": "2026-11-22T19:30:00+00:00",
-  "doorTime": "2026-11-22T19:00:00+00:00",
+  "name": "Dvořák 9 “From the New World”: Charity Concert for Médecins Sans Frontières",
+  "description": "Imperial College Symphony Orchestra and IC Sinfonietta perform Dvořák's Symphony No. 9 “From the New World” after a 24-hour rehearsal, in aid of Médecins Sans Frontières. Free entry.",
+  "startDate": "2026-12-05T19:00:00+00:00",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
   "location": {
     "@type": "Place",
-    "name": "Amaryllis Fleming Hall, Royal College of Music",
+    "name": "Queen's Tower Rooms, Imperial College London",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Prince Consort Road",
+      "streetAddress": "Exhibition Road",
       "addressLocality": "London",
-      "postalCode": "SW7 2BS",
+      "postalCode": "SW7 2AZ",
       "addressCountry": "GB"
     }
   },
   "image": [
-    "https://icso.uk/assets/2026-nov-romance-and-reverie-poster.jpeg"
+    "https://icso.uk/assets/2026-dec-dvorak-9-charity-poster.jpg"
   ],
   "organizer": {
     "@type": "MusicGroup",
@@ -53,58 +53,27 @@
       "name": "Imperial College Symphony Orchestra"
     },
     {
-      "@type": "Person",
-      "name": "Oliver Gooch",
-      "description": "Conductor"
-    },
-    {
-      "@type": "Person",
-      "name": "Benjamin Cummings",
-      "description": "Cello"
+      "@type": "MusicGroup",
+      "name": "IC Sinfonietta"
     }
   ],
   "workPerformed": [
     {
       "@type": "MusicComposition",
-      "name": "Prelude to Act I of Lohengrin",
+      "name": "Symphony No. 9 in E minor, Op. 95, “From the New World”",
       "composer": {
         "@type": "Person",
-        "name": "Richard Wagner"
-      }
-    },
-    {
-      "@type": "MusicComposition",
-      "name": "Cello Concerto in E minor, Op. 85",
-      "composer": {
-        "@type": "Person",
-        "name": "Edward Elgar"
-      }
-    },
-    {
-      "@type": "MusicComposition",
-      "name": "Symphony No. 2 in E minor, Op. 27",
-      "composer": {
-        "@type": "Person",
-        "name": "Sergei Rachmaninoff"
+        "name": "Antonín Dvořák"
       }
     }
   ],
   "offers": [
     {
       "@type": "Offer",
-      "name": "Student",
-      "price": "11",
+      "name": "Free entry",
+      "price": "0",
       "priceCurrency": "GBP",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.imperialcollegeunion.org/student-group-shop?groupId=126"
-    },
-    {
-      "@type": "Offer",
-      "name": "Standard",
-      "price": "15",
-      "priceCurrency": "GBP",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.imperialcollegeunion.org/student-group-shop?groupId=126"
+      "availability": "https://schema.org/InStock"
     }
   ]
 }
@@ -115,8 +84,8 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="icon" type="image/jpeg" href="/assets/icso-logo.jpg">
 <!-- First hero slide and the upcoming concert's poster: update these when the first slide changes -->
-<link rel="preload" as="image" href="/assets/webp/2025-dec-rcm-kaelyn-soh-playing-korngold-violin-concerto-1920.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/webp/2026-nov-romance-and-reverie-poster-1200.webp" fetchpriority="high" media="(min-width: 901px)">
+<link rel="preload" as="image" href="/assets/webp/icso-background-1920.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/webp/2026-dec-dvorak-9-charity-poster-1200.webp" fetchpriority="high" media="(min-width: 901px)">
 </head>
 <body data-page="home">
 <div id="introOverlay" aria-hidden="true">
@@ -269,12 +238,15 @@
 
   <script>
   const heroSlides = [
-    { img:'/assets/webp/2025-dec-rcm-kaelyn-soh-playing-korngold-violin-concerto-1920.webp', until:'2026-11-22', eyebrow:'Winter concert • 22 November 2026', title:'Romance & Reverie', extras:true, lede:"<b>Sunday 22 November 2026: Amaryllis Fleming Hall (Royal College of Music)</b><br>Doors 19:00 · Starts 19:30" },  
-    { img:'/assets/webp/2026-jun-summer-concert-3-1920.webp', eyebrow:'Past highlight • June 2026', title:'Tour to Belgium', lede:"ICSO teamed up with London-based, Belgian, and Spanish university orchestras for concerts in Ghent. The massed orchestra welcomed back Robyn Liu (cello), bringing the ICSO summer repertoire and tour energy to their week abroad amidst the June heatwave." },
-    { img:'/assets/webp/2026-jun-summer-concert-1920.webp', eyebrow:'Past highlight • June 2026', title:'Summer Concert', lede:"Featuring 4th-year biomedical engineer Robyn Liu on cello, ICSO takes to St Stephen's Church, Gloucester Road for their summer concert: Giménez's <i>Intermedio</i> from <i>La Boda de Luis Alonso</i>, Dvořák's <i>Cello Concerto</i>, and Rimsky-Korsakov's <i>Capriccio Espagnol</i>." },
-    { img:'/assets/webp/2026-windsor-war-requiem-britten-1-1920.webp', eyebrow:'Past highlight • 28 February 2026', title:"Britten: War Requiem", lede:"ICSO joins with Imperial College Choirs, Coventry Cathedral Chorus, Orpheus Sinfonia, the Choristers of St George's Chapel and solo voices to perform Benjamin Britten's pacifist masterwork at St George's Chapel, Windsor Castle (including performing to HRH The Duke of Edinburgh and the German Ambassador to the UK)." },
+    { img:'/assets/webp/icso-background-1920.webp', until:'2026-12-05', eyebrow:'Charity concert • 5 December 2026', title:'Dvořák 9: “From the New World”', extras:'heroExtrasDv9', lede:"<b>Saturday 5 December 2026 at 7pm: Queen's Tower Rooms (Imperial College London)</b><br>In support of Médecins Sans Frontières (Doctors Without Borders)" },
+    { img:'/assets/webp/2025-dec-rcm-kaelyn-soh-playing-korngold-violin-concerto-1920.webp', eyebrow:'Past highlight • November 2026', title:'Romance & Reverie', lede:"ICSO returns to the Royal College of Music for their first concert of the 2026-27 season, featuring Benjamin Cummings in Elgar's <i>Cello Concerto</i>, alongside romantic masterworks from Wagner and Rachmaninoff.", prog:['<b>Wagner</b> Prelude to Act I of Lohengrin', '<b>Elgar</b> Cello Concerto (Benjamin Cummings, cello)', '<b>Rachmaninoff</b> Symphony No. 2'] },
+    { img:'/assets/webp/2026-jun-summer-concert-3-1920.webp', eyebrow:'Past highlight • June 2026', title:'Tour to Belgium', lede:"ICSO teamed up with London-based, Belgian, and Spanish university orchestras for concerts in Ghent. The massed orchestra welcomed back Robyn Liu (cello), bringing the ICSO summer repertoire and tour energy to their week abroad amidst the June heatwave.", prog:['<b>Giménez</b> Intermedio from <i>La Boda de Luis Alonso</i>', '<b>Dvořák</b> Cello Concerto (Robyn Liu, cello)', '<b>Rimsky-Korsakov</b> Capriccio Espagnol'] },
+    { img:'/assets/webp/2026-jun-summer-concert-1920.webp', eyebrow:'Past highlight • June 2026', title:'Summer Concert', lede:"Featuring 4th-year biomedical engineer Robyn Liu on cello, ICSO takes to St Stephen's Church, Gloucester Road for their summer concert.", prog:['<b>Giménez</b> Intermedio from <i>La Boda de Luis Alonso</i>', '<b>Dvořák</b> Cello Concerto (Robyn Liu, cello)', '<b>Rimsky-Korsakov</b> Capriccio Espagnol'] },
+    { img:'/assets/webp/2026-windsor-war-requiem-britten-1-1920.webp', eyebrow:'Past highlight • February 2026', title:"Britten: War Requiem", lede:"ICSO joins with Imperial College Choirs, Coventry Cathedral Chorus, Orpheus Sinfonia, the Choristers of St George's Chapel and solo voices to perform Benjamin Britten's pacifist masterwork at St George's Chapel, Windsor Castle (including performing to HRH The Duke of Edinburgh and the German Ambassador to the UK).", prog:['<b>Britten</b> War Requiem'] },
   ];
 // A slide with until:'YYYY-MM-DD' (the concert date) drops out of the carousel the day after.
+// extras:'<template id>' adds that template's poster block to the slide (matched by title).
+// prog:[...] shows a programme list with the brass bar under the slide text.
 window.__heroSlides = heroSlides.filter(s => !window.icsoExpired(s.until));
 </script>
 
@@ -378,43 +350,42 @@ document.querySelectorAll('.card.collapsible').forEach(card => {
 });
 </script>
 
-<template id="heroExtrasTpl">
+<template id="heroExtrasDv9">
   <div class="hero-extras">
     <div class="extras-info">
-      <p class="extras-kicker">Winter concert · November 2026</p>
-      <p class="extras-title">Romance &amp; Reverie</p>
-      <p class="extras-venue"><b>Amaryllis Fleming Hall, Royal College of Music</b><br>Sunday 22 November 2026 · Doors 19:00 · Starts 19:30</p>
+      <p class="extras-kicker">Charity concert · December 2026</p>
+      <p class="extras-title">Dvořák 9: “From the New World”</p>
+      <p class="extras-subtitle">In support of Médecins Sans Frontières (Doctors Without Borders)</p>
+      <p class="extras-venue"><b>Queen's Tower Rooms, Imperial College London</b><br>Saturday 5 December 2026 at 7pm</p>
       <ul class="extras-prog">
-        <li><b>Wagner</b> Prelude to Act I of Lohengrin</li>
-        <li><b>Elgar</b> Cello Concerto (Benjamin Cummings, cello)</li>
-        <li><b>Rachmaninoff</b> Symphony No. 2</li>
+        <li><b>Dvořák</b> Symphony No. 9 “From the New World”</li>
       </ul>
-      <p class="extras-venue extras-price">Early bird tickets: SOLD OUT<br><b>Regular tickets: SOLD OUT</b><br><i>There will be a limited number of on-the-day tickets available for purchase on the door.</i></p>
-      <!-- <a class="btn btn-buy" href="https://www.imperialcollegeunion.org/student-group-shop?groupId=126" target="_blank" rel="noopener">Get your tickets now</a> -->
+      <p class="extras-note">ICSO, in collaboration with IC Sinfonietta, after a 24-hour rehearsal</p>
+      <p class="extras-venue extras-price"><b>Free entry (no tickets required)</b></p>
     </div>
-    <a class="hero-poster" href="/assets/2026-nov-romance-and-reverie-poster.jpeg" target="_blank" rel="noopener" aria-label="Open the Romance &amp; Reverie poster full size">
-      <img src="/assets/webp/2026-nov-romance-and-reverie-poster-1200.webp" alt="Poster for Romance &amp; Reverie: Wagner, Elgar and Rachmaninoff, Sunday 22 November, Amaryllis Fleming Hall" width="1132" height="1600">
+    <a class="hero-poster" href="/assets/2026-dec-dvorak-9-charity-poster.jpg" target="_blank" rel="noopener" aria-label="Open the Dvořák 9 charity concert poster full size">
+      <img src="/assets/webp/2026-dec-dvorak-9-charity-poster-1200.webp" alt="Poster for the Dvořák 9 &quot;From the New World&quot; charity concert for Médecins Sans Frontières, Saturday 5 December, Queen's Tower Rooms" width="1200" height="1495">
     </a>
   </div>
 </template>
 
 <script>
 (function(){
-  const tpl = document.getElementById('heroExtrasTpl');
   const wraps = [document.getElementById('heroWrapA'), document.getElementById('heroWrapB')];
-  const target = (window.__heroSlides || []).find(s => s.extras);
-  if(!tpl || !target || wraps.some(w => !w)) return;
   const norm = s => (s || '').replace(/\s+/g,'').toLowerCase();
+  const targets = (window.__heroSlides || []).filter(s => s.extras && document.getElementById(s.extras));
+  if(!targets.length || wraps.some(w => !w)) return;
 
   function check(w){
     const h1 = w.querySelector('h1');
-    const match = !!h1 && norm(h1.textContent) === norm(target.title);
+    const target = h1 && targets.find(t => norm(h1.textContent) === norm(t.title));
     const existing = w.querySelector('.hero-extras');
-    w.classList.toggle('has-extras', match);       // always in sync, even if the block is already gone
-    if(match && !existing){
-      w.appendChild(tpl.content.cloneNode(true));
-    }else if(!match && existing){
-      existing.remove();
+    w.classList.toggle('has-extras', !!target);    // always in sync, even if the block is already gone
+    if(existing && (!target || existing.dataset.tpl !== target.extras)) existing.remove();
+    if(target && !w.querySelector('.hero-extras')){
+      const frag = document.getElementById(target.extras).content.cloneNode(true);
+      frag.firstElementChild.dataset.tpl = target.extras;
+      w.appendChild(frag);
     }
   }
   wraps.forEach(w => {

@@ -72,7 +72,7 @@ document.querySelectorAll('.season').forEach(season => {
 
   // Nothing upcoming (e.g. the day after a concert): show the message instead of an empty tab
   const empty = document.getElementById('noUpcoming');
-  if (empty && panels[0] && !panels[0].querySelector('.concert-landing')) empty.hidden = false;
+  if (empty && panels[0] && !panels[0].querySelector('.concert-landing, .concert-later')) empty.hidden = false;
 
   // Upcoming opens by default; a link to something in another tab (e.g. /concerts#year-2023-24) opens that tab
   function openForHash(onLoad) {
@@ -252,15 +252,26 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeWrap = wrapA, inactiveWrap = wrapB;
 
   function fillWrap(el, s) {
-    el.innerHTML = `<p class="eyebrow">${s.eyebrow}</p><h1>${s.title}</h1><p class="lede">${s.lede}</p>`;
+    const prog = s.prog ? `<ul class="extras-prog hero-prog">${s.prog.map(p => `<li>${p}</li>`).join('')}</ul>` : '';
+    el.innerHTML = `<p class="eyebrow">${s.eyebrow}</p><h1>${s.title}</h1><p class="lede">${s.lede}</p>${prog}`;
     delete el.dataset.split;
     el.querySelectorAll('.eyebrow, h1, .lede').forEach(node => window.splitWords(node));
+  }
+
+  // The programme list fades in once the eyebrow, heading and text have finished their word-by-word reveal
+  // (each of those starts at baseDelay and adds 32ms per word, so the longest one finishes last).
+  function delayProg(wrap, baseDelay) {
+    const prog = wrap.querySelector('.hero-prog');
+    if (!prog) return;
+    const words = [...wrap.querySelectorAll('.eyebrow, h1, .lede')].map(n => n.querySelectorAll('.word').length);
+    prog.style.animationDelay = (baseDelay + Math.max(0, ...words) * 32 + 300) + 'ms';
   }
 
   activeBg.style.backgroundImage = `url('${heroSlides[0].img}')`;
   fillWrap(activeWrap, heroSlides[0]);
   const introDelay = document.getElementById('introOverlay') ? 1400 : 0;
   activeWrap.querySelectorAll('.eyebrow, h1, .lede').forEach(node => window.revealWords(node, introDelay));
+  delayProg(activeWrap, introDelay);
   inactiveWrap.style.transform = 'translateX(9999px)';
 
   // Slide images load on demand: slide 1 is preloaded in the page head, the next slide is
@@ -309,6 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     inactiveWrap.style.transition = 'none';
     fillWrap(inactiveWrap, s);
     inactiveWrap.querySelectorAll('.eyebrow, h1, .lede').forEach(node => window.revealWords(node, 150));
+    delayProg(inactiveWrap, 150);
     inactiveWrap.style.transform = `translateX(${dist * direction}px)`;
 
     void inactiveBg.offsetWidth;
