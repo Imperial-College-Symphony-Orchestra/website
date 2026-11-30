@@ -81,7 +81,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=a1d4463b">
 <link rel="icon" type="image/jpeg" href="/assets/icso-logo.jpg">
 <!-- First hero slide and the upcoming concert's poster: update these when the first slide changes -->
 <link rel="preload" as="image" href="/assets/webp/icso-background-1920.webp" fetchpriority="high">
@@ -234,12 +234,12 @@
     <p>© <span id="year"></span> Imperial College Symphony Orchestra. All rights reserved.</p>
   </div>
 </footer>
-<script src="/js/main.js"></script>
+<script src="/js/main.js?v=45797abf"></script>
 
   <script>
   const heroSlides = [
     { img:'/assets/webp/icso-background-1920.webp', until:'2026-12-05', eyebrow:'Charity concert • 5 December 2026', title:'Dvořák 9: “From the New World”', extras:'heroExtrasDv9', lede:"<b>Saturday 5 December 2026 at 7pm: Queen's Tower Rooms (Imperial College London)</b><br>In support of Médecins Sans Frontières (Doctors Without Borders)" },
-    { img:'/assets/webp/2025-dec-rcm-kaelyn-soh-playing-korngold-violin-concerto-1920.webp', eyebrow:'Past highlight • November 2026', title:'Romance & Reverie', lede:"ICSO returns to the Royal College of Music for their first concert of the 2026-27 season, featuring Benjamin Cummings in Elgar's <i>Cello Concerto</i>, alongside romantic masterworks from Wagner and Rachmaninoff.", prog:['<b>Wagner</b> Prelude to Act I of Lohengrin', '<b>Elgar</b> Cello Concerto (Benjamin Cummings, cello)', '<b>Rachmaninoff</b> Symphony No. 2'] },
+    { img:'/assets/webp/2026-november-romance-and-reverie-ben-cummings-elgar-cello-concerto-1920.webp', eyebrow:'Past highlight • November 2026', title:'Romance & Reverie', lede:"ICSO returns to the Royal College of Music for their first concert of the 2026-27 season, featuring Benjamin Cummings in Elgar's <i>Cello Concerto</i>, alongside romantic masterworks from Wagner and Rachmaninoff.", prog:['<b>Wagner</b> Prelude to Act I of Lohengrin', '<b>Elgar</b> Cello Concerto (Benjamin Cummings, cello)', '<b>Rachmaninoff</b> Symphony No. 2'], credit:'Photographer: Bruce Chen' },
     { img:'/assets/webp/2026-jun-summer-concert-3-1920.webp', eyebrow:'Past highlight • June 2026', title:'Tour to Belgium', lede:"ICSO teamed up with London-based, Belgian, and Spanish university orchestras for concerts in Ghent. The massed orchestra welcomed back Robyn Liu (cello), bringing the ICSO summer repertoire and tour energy to their week abroad amidst the June heatwave.", prog:['<b>Giménez</b> Intermedio from <i>La Boda de Luis Alonso</i>', '<b>Dvořák</b> Cello Concerto (Robyn Liu, cello)', '<b>Rimsky-Korsakov</b> Capriccio Espagnol'] },
     { img:'/assets/webp/2026-jun-summer-concert-1920.webp', eyebrow:'Past highlight • June 2026', title:'Summer Concert', lede:"Featuring 4th-year biomedical engineer Robyn Liu on cello, ICSO takes to St Stephen's Church, Gloucester Road for their summer concert.", prog:['<b>Giménez</b> Intermedio from <i>La Boda de Luis Alonso</i>', '<b>Dvořák</b> Cello Concerto (Robyn Liu, cello)', '<b>Rimsky-Korsakov</b> Capriccio Espagnol'] },
     { img:'/assets/webp/2026-windsor-war-requiem-britten-1-1920.webp', eyebrow:'Past highlight • February 2026', title:"Britten: War Requiem", lede:"ICSO joins with Imperial College Choirs, Coventry Cathedral Chorus, Orpheus Sinfonia, the Choristers of St George's Chapel and solo voices to perform Benjamin Britten's pacifist masterwork at St George's Chapel, Windsor Castle (including performing to HRH The Duke of Edinburgh and the German Ambassador to the UK).", prog:['<b>Britten</b> War Requiem'] },
@@ -247,6 +247,7 @@
 // A slide with until:'YYYY-MM-DD' (the concert date) drops out of the carousel the day after.
 // extras:'<template id>' adds that template's poster block to the slide (matched by title).
 // prog:[...] shows a programme list with the brass bar under the slide text.
+// credit:'Photographer: ...' shows a small photo credit under the slide text.
 window.__heroSlides = heroSlides.filter(s => !window.icsoExpired(s.until));
 </script>
 
