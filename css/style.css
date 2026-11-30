@@ -944,6 +944,11 @@ footer {
 @media(prefers-reduced-motion:reduce){
   #heroCarousel .hero-prog{animation:none;}
 }
+/* Photographer credit under a hero slide's text (slide field credit:'...'); main.js sets the real delay */
+#heroCarousel .hero-credit{margin:14px 0 0; font-size:.8rem; letter-spacing:.04em; color:rgba(237,230,210,.75); animation:extrasIn .6s var(--ease) backwards; animation-delay:1.5s;}
+@media(prefers-reduced-motion:reduce){
+  #heroCarousel .hero-credit{animation:none;}
+}
 
 .btn-buy{
   font-size:1rem; padding:14px 32px;
