@@ -47,6 +47,9 @@ img{max-width:100%;height:auto;display:block;}  /* height:auto keeps the width/h
 .concert-info{margin-top:8px;font-size:.82rem;line-height:1.4;color:var(--ink-soft);}
 .concert-info b{color:var(--ink);}
 .concert-info ul{margin:4px 0 0;padding-left:18px;}
+.concert-info .concert-review{margin:6px 0 0;}
+.concert-info .concert-review a{color:var(--brass);font-weight:600;text-decoration:none;}
+.concert-info .concert-review a:hover{text-decoration:underline;}
 .concert-tickets{text-align:center;margin-top:16px;}
 
 /* Anything with the hidden attribute stays hidden, even if a class gives it a display value */
@@ -420,6 +423,9 @@ section.reduce-spacing-top{padding-top:0;}  /* follow-on section: the previous s
 .grid.grid-feature .card:nth-child(2){grid-area:a;}
 .grid.grid-feature .card:nth-child(3){grid-area:b;}
 .grid.grid-feature .card:nth-child(1) h3{font-size:1.5rem;}
+/* Home page boxes: short gold bar under each heading */
+.grid.grid-feature .card h3{padding-bottom:12px;margin-bottom:16px;position:relative;text-align:center;}
+.grid.grid-feature .card h3::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:72px;height:3px;background:var(--brass);border-radius:2px;}
 
 blockquote.pull{
   font-family:'Fraunces',serif;font-style:italic;font-weight:500;
@@ -427,6 +433,9 @@ blockquote.pull{
   border-left:3px solid var(--brass);padding:4px 0 4px 24px;margin:36px 0;text-align: left;
 }
 blockquote.pull cite{display:block;font-family:'Source Sans 3',sans-serif;font-style:normal;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px;}
+/* Smaller pull quotes inside cards (home page Awards and recognition) */
+.card blockquote.pull{font-size:1rem;color:var(--ink);border-left:0;padding:0;margin:20px 0 0;}
+.card blockquote.pull cite{font-size:.75rem;}
 
 /* ---- Branded card ---- */
 .card.branded{
@@ -847,23 +856,28 @@ img{
 
 /* Home page cards only: clamp on phones with a Read more toggle */
 @media (max-width: 768px) {
-  .card.collapsible p:nth-of-type(2) {
+  .card.collapsible p:nth-of-type(1) {
     display: -webkit-box;
     -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
-  .card.collapsible p:nth-of-type(n+3) {
+  .card.collapsible p:nth-of-type(n+2) {
     display: none;
   }
 
-  .card.collapsible.expanded p:nth-of-type(2) {
+  .card.collapsible.expanded p:nth-of-type(1) {
     -webkit-line-clamp: unset;
   }
 
-  .card.collapsible.expanded p:nth-of-type(n+3) {
+  .card.collapsible.expanded p:nth-of-type(n+2) {
     display: block;
+  }
+
+  /* Pull quotes in a card wait for Read more too */
+  .card.collapsible:not(.expanded) blockquote {
+    display: none;
   }
 
   .read-more-btn {
@@ -949,6 +963,13 @@ footer {
 .gallery-seasons{margin-top:48px; border-top:1px solid var(--line);}
 .gallery-seasons summary{font-size:1.6rem; padding:4px 0;}
 .gallery-seasons details[open] > .grid{margin-top:22px;}
+
+/* Link button under a hero slide's programme (slide field link:{href,text}); main.js sets the real delay */
+#heroCarousel .hero-link{margin:18px 0 0; animation:extrasIn .6s var(--ease) backwards; animation-delay:1.5s;}
+#heroCarousel .hero-link .btn{pointer-events:auto; padding:8px 16px; font-size:.85rem;}   /* the hero .wrap ignores clicks, so turn them back on for the button */
+@media(prefers-reduced-motion:reduce){
+  #heroCarousel .hero-link{animation:none;}
+}
 
 /* Photographer credit under a hero slide's text (slide field credit:'...'); main.js sets the real delay */
 #heroCarousel .hero-credit{margin:14px 0 0; font-size:.8rem; letter-spacing:.04em; color:rgba(237,230,210,.75); animation:extrasIn .6s var(--ease) backwards; animation-delay:1.5s;}
