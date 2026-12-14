@@ -253,16 +253,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function fillWrap(el, s) {
     const prog = s.prog ? `<ul class="extras-prog hero-prog">${s.prog.map(p => `<li>${p}</li>`).join('')}</ul>` : '';
+    const link = s.link ? `<p class="hero-link"><a class="btn ghost" href="${s.link.href}" target="_blank" rel="noopener">${s.link.text}</a></p>` : '';
     const credit = s.credit ? `<p class="hero-credit">${s.credit}</p>` : '';
-    el.innerHTML = `<p class="eyebrow">${s.eyebrow}</p><h1>${s.title}</h1><p class="lede">${s.lede}</p>${prog}${credit}`;
+    el.innerHTML = `<p class="eyebrow">${s.eyebrow}</p><h1>${s.title}</h1><p class="lede">${s.lede}</p>${prog}${link}${credit}`;
     delete el.dataset.split;
     el.querySelectorAll('.eyebrow, h1, .lede').forEach(node => window.splitWords(node));
   }
 
-  // The programme list and photo credit fade in once the eyebrow, heading and text have finished their word-by-word reveal
+  // The programme list, link button and photo credit fade in once the eyebrow, heading and text have finished their word-by-word reveal
   // (each of those starts at baseDelay and adds 32ms per word, so the longest one finishes last).
   function delayProg(wrap, baseDelay) {
-    const later = wrap.querySelectorAll('.hero-prog, .hero-credit');
+    const later = wrap.querySelectorAll('.hero-prog, .hero-link, .hero-credit');
     if (!later.length) return;
     const words = [...wrap.querySelectorAll('.eyebrow, h1, .lede')].map(n => n.querySelectorAll('.word').length);
     later.forEach(el => { el.style.animationDelay = (baseDelay + Math.max(0, ...words) * 32 + 300) + 'ms'; });
